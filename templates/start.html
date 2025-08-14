@@ -1,0 +1,12 @@
+start{% extends "base.html" %}
+{% block title %}Boshlash · IELTS Mock{% endblock %}
+{% block content %}
+  <h1>IELTS Mock Mini Platforma</h1>
+  <p class="muted">Admin orqali savollarni qo‘shing, keyin testni boshlang. 10 daqiqa vaqt beriladi.</p>
+  {% if error %}<p class="bad">{{ error }}</p>{% endif %}
+
+  <form action="{% url 'exam:start_test' %}" method="post" style="margin-top:16px">
+    {% csrf_token %}
+    <button class="btn primary">Testni boshlash</button>
+  </form>
+{% endblock %}

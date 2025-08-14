@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Natija · IELTS Mock{% endblock %}
+{% block content %}
+  <h1>Natija</h1>
+  <p><b>To‘g‘ri javoblar:</b> {{ attempt.correct_count }} / {{ attempt.total_questions }} ({{ attempt.percent }}%)</p>
+  <p class="muted">Sarflangan vaqt: ~ {{ attempt.duration_seconds }} s</p>
+
+  <h2 style="margin-top:22px">Tahlil</h2>
+  <div class="grid" style="margin-top:10px">
+    {% for a in answers %}
+      <div class="q">
+        <div style="font-weight:600;margin-bottom:6px">
+          {{ forloop.counter }}. {{ a.question.text }}
+        </div>
+        <div>
+          Sizning javobingiz:
+          {% if a.chosen_option %}
+            <b class="{{ a.is_correct|yesno:'good,bad' }}">{{ a.chosen_option }}</b>
+          {% else %}
+            <span class="bad">—</span>
+          {% endif %}
+          &nbsp; | &nbsp; To‘g‘ri: <b>{{ a.question.correct_option }}</b>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div style="margin-top:18px">
+    <a class="btn" href="{% url 'exam:start' %}">Yana bir bor urinish</a>
+  </div>
+{% endblock %}

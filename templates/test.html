@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Test · IELTS Mock{% endblock %}
+{% block head %}
+  <script>
+    window.TEST_REMAINING={{ remaining|default:0 }};
+    window.TEST_DURATION={{ duration|default:600 }};
+  </script>
+{% endblock %}
+{% block content %}
+  <div class="row">
+    <h1>Test</h1>
+    <div>
+      <span class="pill">Jami: {{ questions|length }}</span>
+      <span class="pill">Vaqt: <span id="timer" class="timer"></span></span>
+    </div>
+  </div>
+
+  <div class="progress" aria-hidden="true">
+    <div id="bar" class="bar"></div>
+  </div>
+
+  <form id="exam-form" action="{% url 'exam:submit_test' %}" method="post" class="grid" style="margin-top:14px">
+    {% csrf_token %}
+    {% for q in questions %}
+      <div class="q">
+        <div style="font-weight:600;margin-bottom:8px">{{ forloop.counter }}. {{ q.text }}</div>
+        <label><input type="radio" name="q_{{ q.id }}" value="A"> A) {{ q.option_a }}</label><br/>
+        <label><input type="radio" name="q_{{ q.id }}" value="B"> B) {{ q.option_b }}</label><br/>
+        <label><input type="radio" name="q_{{ q.id }}" value="C"> C) {{ q.option_c }}</label><br/>
+        <label><input type="radio" name="q_{{ q.id }}" value="D"> D) {{ q.option_d }}</label>
+      </div>
+    {% endfor %}
+
+    <button class="btn primary block" type="submit">Topshirish</button>
+  </form>
+{% endblock %}
